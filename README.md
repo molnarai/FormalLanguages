@@ -4,7 +4,7 @@ What formal languages are and how to work with them, with 18 languages in four
 categories: 🟦 programs, 🟩 markup, 🟧 query and 🟪 data. Readers choose which
 categories they see.
 
-- Website: https://formal-languages-tutorial.molnar.ai (Hugo, GitHub Pages)
+- Website: https://formal-languages.molnar.ai (Hugo, GitHub Pages)
 - ARC wiki: namespace `tutorials:formal-languages` (DokuWiki)
 - Design and decisions: [design.md](design.md)
 
