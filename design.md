@@ -3,9 +3,9 @@
 ````markdown
 # Design Document: Formal Languages Tutorial (Modular, Category-Selectable)
 
-**Version:** 0.1 (draft)
+**Version:** 0.2
 **Date:** 2026-12-25
-**Status:** Proposed
+**Status:** Open questions decided (Section 10); first release in progress
 
 ---
 
@@ -56,8 +56,8 @@ Each language has one home category, with cross-references where it overlaps.
 
 ### Boundary cases
 - XML is markup but is often used as a data format.
-- XSLT is Turing-complete but is built on XML.
-- Prolog is nearly pure data.
+- XSLT is Turing-complete but is written in XML. It is mentioned, not taught.
+- A Prolog program is made of facts and rules, and the facts look like data.
 - SPARQL queries RDF, which Turtle serializes.
 - YAML's name notwithstanding, it is a data serialization language rather than document markup.
 
@@ -188,7 +188,7 @@ Use 🟦 🟩 🟧 🟪 on headings and code-block captions so readers can skim 
 
 ### Code blocks
 - Every runnable example is tested.
-- Intentionally broken snippets are marked `# expect: error`, with the expected message shown.
+- Intentionally broken snippets are followed by an `error` block with the expected message (Section 10.3).
 
 ---
 
@@ -197,9 +197,9 @@ Use 🟦 🟩 🟧 🟪 on headings and code-block captions so readers can skim 
 | Concern | Approach |
 |---|---|
 | Format | Markdown source in a Git repository |
-| Site generator | MkDocs Material or Docusaurus |
-| Category selection | Content tabs (`=== "HTML"`) or a checkbox filter that hides unselected categories. In plain Markdown, headings and tags suffice |
-| Example verification | CI runs every code block in pinned Docker images and compares output with the expected output |
+| Site generator | Hugo, theme-free, deployed to GitHub Pages; the same Markdown is exported to DokuWiki |
+| Category selection | A checkbox switch on the website; one page per category in the wiki (Section 10.5) |
+| Example verification | `tools/test-docs.py` runs every code block in pinned Docker images and compares the output, locally and in CI |
 | Linting | Markdown linter, plus language-specific linters for example code |
 | Versioning | Tagged releases per semester or course offering |
 
@@ -210,29 +210,63 @@ Use 🟦 🟩 🟧 🟪 on headings and code-block captions so readers can skim 
 - Every chapter follows the nine-section template.
 - Sections 2–5 can be read independently in any order.
 - All runnable examples pass CI.
-- Every category's core section answers the fixed question set.
+- Every category's core section answers the question set of its chapter (Section 10.4).
 - A reader who skips a category still gets a complete chapter, with no references to unread sections except through "See also" links.
 
 ---
 
-## 10. Risks and Open Questions
+## 10. Decisions on the Open Questions
+
+Decided 2026-12-26.
+
+### 10.1 Overlapping languages: one home category, decided by role
+The home category is the job a language was designed for. A "See also" line in the home section names the other role. No language is taught twice.
+
+| Language | Home | See also | Reason |
+|---|---|---|---|
+| XML | 🟩 Markup | 🟪 Data | Same tree and tag syntax as HTML, so the two are taught together |
+| Markdown | 🟩 Markup | | |
+| Prolog | 🟦 Programs | 🟪 Data, 🟧 Query | Facts look like data and goals like queries, but it is a general programming language |
+| Bash | 🟦 Programs | | Also the language of the command line in Chapter 7 |
+| Turtle/RDF | 🟪 Data | 🟧 Query (SPARQL) | It serializes data; SPARQL patterns reuse its syntax |
+| SPARQL, Cypher, SQL | 🟧 Query | | Their data-definition parts stay in 🟧 |
+| YAML, TOML | 🟪 Data | | Serialization, whatever the name says |
+| JSON | 🟪 Data | 🟦 Programs (JavaScript) | Syntax derived from JavaScript, used by every language |
+
+### 10.2 Scope: the 18 listed languages, frozen for the first release
+Python, Java, JavaScript, Bash, Julia, Prolog; HTML, Markdown, XML, LaTeX; SQL, SPARQL, Cypher; JSON, YAML, TOML, CSV, Turtle. Other languages (C, PHP, Go, XSLT, CSS, regular expressions) may appear in a sentence or a table row, never as a tested example. Each category has a lead language that carries the explanation: Python, HTML, SQL, JSON. The others appear where they differ. Adding a language means adding a runner to the test tool first.
+
+### 10.3 Maintenance: one pinned toolbox, every example executed
+`docker-compose.yml` starts three pinned containers: a toolbox (all command-line languages), PostgreSQL and Neo4j. SPARQL and Turtle use rdflib inside the toolbox. `tools/test-docs.py` runs every code block, compares the printed output, and can rewrite it (`--update`) after a version change. The same command runs in GitHub Actions. Versions are reviewed once per semester, with the tagged release.
+
+Broken examples are followed by an `error` block instead of an `output` block. This replaces the `# expect: error` comment of Section 7, because JSON, CSV and Markdown have no comments. The test fails if such an example succeeds.
+
+### 10.4 Depth and breadth: a budget for core sections
+A core section answers the questions of its chapter, and nothing else. Anything that needs a second concept goes to the advanced section.
+
+The fixed question set of Section 7 is answered in full, for all 18 languages, in Chapter 2. Repeating it in nine chapters would repeat the same answers, so every other chapter states its own short question set in its Concepts section, and all four core sections answer that one.
+
+### 10.5 Filtering: Hugo with a category switch; one wiki page per category
+The site generator is **Hugo** (GitHub Pages), not MkDocs or Docusaurus. Filtering is confirmed: the companion database tutorial already does it with plain Markdown and a small script.
+
+- Website: four checkboxes on every page hide unselected categories. The choice is remembered and can be linked (`?show=query,data`).
+- DokuWiki: no switch is possible, so each page is written five times: complete, and once per category.
+- Both apply the same rules to the squares in headings, paragraphs, list items, table rows and column headers. The Markdown contains no shortcodes or HTML.
+
+### 10.6 Remaining risks
 
 | Item | Notes |
 |---|---|
-| Overlapping languages | Decide each language's home category and keep the "See also" lines consistent |
-| Language scope creep | Cap each category at the listed languages for the first release |
-| Maintenance load | Tested examples across many languages need pinned versions and periodic updates |
-| Depth vs. breadth | Core sections stay short, with detail pushed to the advanced section |
-| Filtering support | Confirm the chosen site generator supports tabs or filtering before committing |
+| Side-by-side wiki columns | DokuWiki tables are narrow; keep example lines below about 60 characters |
+| Error messages change with versions | Pinned versions, and `--update` after an upgrade |
+| Notebooks | Not part of this tutorial |
 
 ---
 
 ## 11. Next Steps
 
-1. Approve the four categories and the language list.
-2. Draft Chapter 2 (Syntax and strictness) as the pilot, with tested examples for every category.
-3. Build the CI harness and Docker images.
-4. Draft the remaining chapters in plan order.
-5. Pilot with a class and revise from feedback.
+1. Review the decisions in Section 10 and the first release of all nine chapters.
+2. Publish: enable GitHub Pages, add the DNS record, push.
+3. Pilot with a class and revise from feedback.
 ````
 

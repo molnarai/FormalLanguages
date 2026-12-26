@@ -1,0 +1,11 @@
+course_id,title,credits,dept,instructor_id
+CS101,Introduction to Programming,4,CS,1
+CS201,Data Structures,4,CS,1
+CS301,Databases,3,CS,3
+CS340,Machine Learning,3,CS,3
+CS450,Knowledge Graphs,3,CS,3
+CS490,Capstone Project,2,CS,
+MATH101,Calculus I,4,MATH,4
+MATH210,Linear Algebra,3,MATH,4
+STAT200,Probability and Statistics,3,STAT,2
+STAT310,Regression Analysis,3,STAT,2

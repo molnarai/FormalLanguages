@@ -1,0 +1,9 @@
+student_id,name,email,program,start_year
+1,Amara Osei,amara@uni.example,Data Science,2023
+2,Ben Carter,ben@uni.example,Computer Science,2023
+3,Chen Li,,Data Science,2024
+4,Diego Ramos,diego@uni.example,Statistics,2024
+5,Elif Kaya,elif@uni.example,Computer Science,2024
+6,Farah Haddad,,Data Science,2023
+7,George Novak,george@uni.example,Statistics,2025
+8,Hana Sato,hana@uni.example,Computer Science,2023

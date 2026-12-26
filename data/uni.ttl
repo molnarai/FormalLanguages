@@ -1,0 +1,54 @@
+@prefix : <http://example.org/uni#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:s1 a :Student ; :name "Amara Osei" ; :email "amara@uni.example" ; :program "Data Science" ; :startYear 2023 .
+:s2 a :Student ; :name "Ben Carter" ; :email "ben@uni.example" ; :program "Computer Science" ; :startYear 2023 .
+:s3 a :Student ; :name "Chen Li" ; :program "Data Science" ; :startYear 2024 .
+:s4 a :Student ; :name "Diego Ramos" ; :email "diego@uni.example" ; :program "Statistics" ; :startYear 2024 .
+:s5 a :Student ; :name "Elif Kaya" ; :email "elif@uni.example" ; :program "Computer Science" ; :startYear 2024 .
+:s6 a :Student ; :name "Farah Haddad" ; :program "Data Science" ; :startYear 2023 .
+:s7 a :Student ; :name "George Novak" ; :email "george@uni.example" ; :program "Statistics" ; :startYear 2025 .
+:s8 a :Student ; :name "Hana Sato" ; :email "hana@uni.example" ; :program "Computer Science" ; :startYear 2023 .
+
+:i1 a :Instructor ; :name "Ines Moreau" ; :dept "CS" .
+:i2 a :Instructor ; :name "Jonas Weber" ; :dept "STAT" .
+:i3 a :Instructor ; :name "Kavya Rao" ; :dept "CS" .
+:i4 a :Instructor ; :name "Liam Byrne" ; :dept "MATH" .
+
+:CS101 a :Course ; :title "Introduction to Programming" ; :credits 4 ; :dept "CS" ; :taughtBy :i1 .
+:CS201 a :Course ; :title "Data Structures" ; :credits 4 ; :dept "CS" ; :taughtBy :i1 ; :requires :CS101 .
+:CS301 a :Course ; :title "Databases" ; :credits 3 ; :dept "CS" ; :taughtBy :i3 ; :requires :CS201 .
+:CS340 a :Course ; :title "Machine Learning" ; :credits 3 ; :dept "CS" ; :taughtBy :i3 ; :requires :CS201 , :MATH210 , :STAT200 .
+:CS450 a :Course ; :title "Knowledge Graphs" ; :credits 3 ; :dept "CS" ; :taughtBy :i3 ; :requires :CS301 .
+:CS490 a :Course ; :title "Capstone Project" ; :credits 2 ; :dept "CS" ; :requires :CS340 , :CS450 .
+:MATH101 a :Course ; :title "Calculus I" ; :credits 4 ; :dept "MATH" ; :taughtBy :i4 .
+:MATH210 a :Course ; :title "Linear Algebra" ; :credits 3 ; :dept "MATH" ; :taughtBy :i4 ; :requires :MATH101 .
+:STAT200 a :Course ; :title "Probability and Statistics" ; :credits 3 ; :dept "STAT" ; :taughtBy :i2 ; :requires :MATH101 .
+:STAT310 a :Course ; :title "Regression Analysis" ; :credits 3 ; :dept "STAT" ; :taughtBy :i2 ; :requires :MATH210 , :STAT200 .
+
+:e1-CS101-2023-08 a :Enrollment ; :student :s1 ; :course :CS101 ; :term "2023-08" ; :grade 3.7 .
+:e1-MATH101-2023-08 a :Enrollment ; :student :s1 ; :course :MATH101 ; :term "2023-08" ; :grade 3.3 .
+:e1-CS201-2024-01 a :Enrollment ; :student :s1 ; :course :CS201 ; :term "2024-01" ; :grade 4.0 .
+:e1-STAT200-2024-01 a :Enrollment ; :student :s1 ; :course :STAT200 ; :term "2024-01" ; :grade 3.7 .
+:e1-CS301-2024-08 a :Enrollment ; :student :s1 ; :course :CS301 ; :term "2024-08" ; :grade 3.7 .
+:e1-CS340-2025-01 a :Enrollment ; :student :s1 ; :course :CS340 ; :term "2025-01" .
+:e2-CS101-2023-08 a :Enrollment ; :student :s2 ; :course :CS101 ; :term "2023-08" ; :grade 3.0 .
+:e2-MATH101-2023-08 a :Enrollment ; :student :s2 ; :course :MATH101 ; :term "2023-08" ; :grade 2.3 .
+:e2-CS201-2024-01 a :Enrollment ; :student :s2 ; :course :CS201 ; :term "2024-01" ; :grade 2.7 .
+:e2-CS301-2024-08 a :Enrollment ; :student :s2 ; :course :CS301 ; :term "2024-08" ; :grade 3.3 .
+:e2-CS450-2025-01 a :Enrollment ; :student :s2 ; :course :CS450 ; :term "2025-01" .
+:e3-CS101-2024-08 a :Enrollment ; :student :s3 ; :course :CS101 ; :term "2024-08" ; :grade 4.0 .
+:e3-MATH101-2024-08 a :Enrollment ; :student :s3 ; :course :MATH101 ; :term "2024-08" ; :grade 3.7 .
+:e3-CS201-2025-01 a :Enrollment ; :student :s3 ; :course :CS201 ; :term "2025-01" .
+:e4-MATH101-2024-08 a :Enrollment ; :student :s4 ; :course :MATH101 ; :term "2024-08" ; :grade 3.0 .
+:e4-STAT200-2025-01 a :Enrollment ; :student :s4 ; :course :STAT200 ; :term "2025-01" .
+:e5-CS101-2024-08 a :Enrollment ; :student :s5 ; :course :CS101 ; :term "2024-08" ; :grade 2.0 .
+:e5-CS201-2025-01 a :Enrollment ; :student :s5 ; :course :CS201 ; :term "2025-01" .
+:e6-MATH101-2023-08 a :Enrollment ; :student :s6 ; :course :MATH101 ; :term "2023-08" ; :grade 4.0 .
+:e6-MATH210-2024-01 a :Enrollment ; :student :s6 ; :course :MATH210 ; :term "2024-01" ; :grade 3.7 .
+:e6-STAT200-2024-01 a :Enrollment ; :student :s6 ; :course :STAT200 ; :term "2024-01" ; :grade 4.0 .
+:e6-STAT310-2024-08 a :Enrollment ; :student :s6 ; :course :STAT310 ; :term "2024-08" ; :grade 3.3 .
+:e8-CS101-2023-08 a :Enrollment ; :student :s8 ; :course :CS101 ; :term "2023-08" ; :grade 3.3 .
+:e8-CS201-2024-01 a :Enrollment ; :student :s8 ; :course :CS201 ; :term "2024-01" ; :grade 3.3 .
+:e8-CS301-2024-08 a :Enrollment ; :student :s8 ; :course :CS301 ; :term "2024-08" ; :grade 4.0 .
+:e8-CS450-2025-01 a :Enrollment ; :student :s8 ; :course :CS450 ; :term "2025-01" .
