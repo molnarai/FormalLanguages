@@ -38,7 +38,9 @@ def cut_trace(text):
     """Remove stack traces and version banners below the message."""
     keep = [l for l in text.split("\n")
             if not re.match(r"\s+at .*(:\d+\)?$|<anonymous>\)?$)|Node\.js v|node:internal|Stacktrace:|\s*\[\d+\] |\s*@ ", l)]
-    return re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip("\n")
+    # Julia orders this list differently on arm64 and amd64
+    text = re.sub(r"^Closest candidates are:\n(?:  .*\n?)*", "", "\n".join(keep), flags=re.M)
+    return re.sub(r"\n{3,}", "\n\n", text).strip("\n")
 
 
 def table(cols, rows):

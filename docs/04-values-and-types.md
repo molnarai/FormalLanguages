@@ -107,12 +107,6 @@ println("3" + 4)
 ERROR: LoadError: MethodError: no method matching +(::String, ::Int64)
 The function `+` exists, but no method is defined for this combination of argument types.
 
-Closest candidates are:
-  +(::Any, ::Any, !Matched::Any, !Matched::Any...)
-  +(!Matched::Complex{Bool}, ::Real)
-  +(!Matched::Missing, ::Number)
-  ...
-
 in expression starting at main.jl:1
 ```
 
