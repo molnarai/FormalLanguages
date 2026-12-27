@@ -27,6 +27,11 @@ place faster.
 The later an error shows, the more expensive it is. A logic error gives no
 message at all.
 
+A single space or line break can cause errors of any kind. They are hard to
+find, because nothing seems to be there. The core sections show examples. What
+whitespace is, and how to make it visible, stands in
+[chapter 2](02-syntax-and-strictness.md#characters-you-cannot-see).
+
 ### How to read a message
 
 Nearly every message answers three questions:
@@ -181,6 +186,92 @@ println(grades[4])
 ERROR: LoadError: BoundsError: attempt to access 3-element Vector{Float64} at index [4]
 in expression starting at main.jl:2
 ```
+
+### When whitespace is the error
+
+**An extra space.** Whether a space is allowed depends on the language. Python
+accepts one between the name of a function and the parenthesis, Julia does not:
+
+```python
+print ("hello")
+```
+```output
+hello
+```
+```julia
+println ("hello")
+```
+```error
+ERROR: LoadError: ParseError:
+# Error @ main.jl:1:8
+println ("hello")
+#      ╙ ── whitespace is not allowed here
+in expression starting at main.jl:1
+```
+
+Even in Python, the usual style is `print("hello")`, without the space.
+
+**A line break too early.** In Python, the end of the line normally ends the
+statement. Here it ends before the value:
+
+```python
+x =
+   -3
+print(x)
+```
+```error
+  File "main.py", line 1
+    x =
+       ^
+SyntaxError: invalid syntax
+```
+
+Java, JavaScript and Julia accept this line break, because they see that the
+statement is not complete. In Python, parentheses say the same: inside them,
+line breaks and indentation are free.
+
+```python
+x = (
+   -3
+)
+print(x)
+```
+```output
+-3
+```
+
+**A line break without a message.** This is the dangerous case. The author
+wanted to compute `5 - 3`:
+
+```python
+x = 5
+- 3
+print(x)
+```
+```output
+5
+```
+
+Python reads two complete statements. The second computes `-3` and throws it
+away. This is a logic error: no message, and a wrong result.
+
+**Wrong indentation.** An indented second line does cause a message, because
+nothing before it opened a block:
+
+```python
+x = 5
+   - 3
+print(x)
+```
+```error
+  File "main.py", line 2
+    - 3
+IndentationError: unexpected indent
+```
+
+If the indentation looks right and Python still complains, tabs and spaces may
+be mixed. [Chapter 2](02-syntax-and-strictness.md#whitespace-surprises) shows the
+message, `TabError`.
 
 ## 6.3 🟩 Markup core
 
@@ -347,6 +438,21 @@ Expecting ',' delimiter: line 3 column 3 (char 20)
 The error is reported in line 3, where the parser wanted a comma. The place to
 repair is the end of line 2.
 
+In YAML, a missing *space* is enough. The colon must be followed by one:
+
+```yaml
+id:CS301
+credits: 3
+```
+```error
+mapping values are not allowed here
+  in data.yaml, line 2, column 8:
+    credits: 3
+           ^
+```
+
+Again the reported line is correct, and the mistake is in the line before it.
+
 A list that is never closed is reported at the end of the text:
 
 ```json
@@ -432,6 +538,9 @@ Preparing such a question often reveals the answer.
   the reason.
 - 🟪 **E6.6** A JSON file of 5000 lines has an error reported in the last line. What kind
   of mistake is likely, and how do you find it?
+- 🟦 **E6.7** A Python program has the line `total = 10`, and below it, not indented,
+  the line `+ 5`. What is the value of `total`? Repair the program without joining
+  the two lines.
 
 Solutions are in [appendix A](10-solutions.md#chapter-6).
 

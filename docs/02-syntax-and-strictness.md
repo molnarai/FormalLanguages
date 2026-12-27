@@ -35,7 +35,7 @@ notice. Strictness is what lets you rely on the result.
    then `FROM`, then `WHERE`.
 4. **Punctuation.** A comma too many can be as wrong as a comma too few.
 5. **Whitespace.** In most languages, spaces only separate words. In some, the
-   indentation carries meaning.
+   **indentation**, the empty space at the beginning of a line, carries meaning.
 
 ### Escapes
 
@@ -43,6 +43,44 @@ A string ends at its closing quote. To put a quote *inside* a string, you must
 tell the parser that this one does not count. This is called **escaping**. Two
 methods are common: a backslash before the character (`"say \"hi\""`), or
 writing the character twice (`'Dean''s list'`).
+
+In many languages, a backslash can also stand for a character that is hard to
+see or to type. `"\n"` is a string with one character, a line break.
+
+### Characters you cannot see
+
+The empty places in a text are characters too. Together they are called
+**whitespace**:
+
+| Character | Often written | What it does |
+|-----------|---------------|--------------|
+| Space | a space | Separates words |
+| Tab | `\t` | Jumps to the next column position |
+| Line feed | `\n` | Ends a line |
+| Carriage return | `\r` | On Windows, stands before the line feed |
+
+**Tab or spaces.** Lines can be indented with either. A tab is *one* character,
+but its width depends on the program that shows it, often four or eight
+columns. Two lines can look aligned on the screen and still begin with
+different characters. A person sees no difference; a parser does. Use one kind
+in the whole file. If you have no other rule to follow, use spaces.
+
+**Line breaks.** A line break is a character as well. macOS and Linux end a line
+with `\n`, called **LF**. Windows traditionally uses the two characters `\r\n`,
+called **CRLF**. Most programs accept both, but some do not.
+
+The command `cat -et` makes these characters visible. (`$` at the beginning of a
+line marks a command, which is not part of it; `printf` writes the file.)
+
+```console
+$ printf 'CS301\tDatabases\r\n' > course.txt
+$ cat course.txt
+CS301	Databases
+$ cat -et course.txt
+CS301^IDatabases^M$
+```
+
+`^I` is the tab, `^M` the carriage return, and the last `$` the line feed.
 
 ### Questions for the core sections
 
@@ -158,6 +196,21 @@ IndentationError: expected an indented block after 'if' statement on line 1
 ```
 
 ### Whitespace surprises
+
+The last two lines of this Python program can look aligned. The first of them
+begins with a tab, the second with eight spaces:
+
+```python
+grade = 3.9
+if grade >= 3.7:
+	print("excellent")
+        print("well done")
+```
+```error
+  File "main.py", line 4
+    print("well done")
+TabError: inconsistent use of tabs and spaces in indentation
+```
 
 In Bash, a space separates a command from its arguments. So an assignment must
 have no spaces around `=`:
@@ -463,8 +516,8 @@ topics = ["SQL", "SPARQL"]
 {"course": {"id": "CS301", "credits": 3, "topics": ["SQL", "SPARQL"]}}
 ```
 
-In YAML the indentation *is* the structure. One space too few or a tab changes
-the meaning or breaks the text:
+In YAML the indentation *is* the structure. One space too few or too many
+changes the meaning or breaks the text:
 
 ```yaml
 course:
@@ -476,6 +529,21 @@ mapping values are not allowed here
   in data.yaml, line 3, column 11:
        credits: 3
               ^
+```
+
+The indentation must consist of spaces. A tab is an error, even if it looks the
+same:
+
+```yaml
+course:
+	id: CS301
+```
+```error
+while scanning for the next token
+found character '\t' that cannot start any token
+  in data.yaml, line 2, column 1:
+    	id: CS301
+    ^
 ```
 
 TOML insists on quotes around text:
@@ -563,6 +631,12 @@ and Prolog and is an operator in Java.
   *before* the reported line.
 - **Smart quotes.** Word processors and chat programs replace `"` by `“` and
   `”`. To a parser these are ordinary characters, not quotes.
+- **Invisible differences.** A line looks right and is still rejected. Let the
+  editor show the whitespace ([chapter 7](07-tools.md#a-code-editor-not-a-word-processor)),
+  and look for tabs between spaces.
+- 🟦 **A script from Windows.** Bash takes the `\r` at the end of a line for a part
+  of the command, and reports `$'\r': command not found`. Save the file with LF
+  line endings.
 - 🟦 **`=` and `==`.** One assigns, two compare. Python rejects `if x = 3:`, while
   JavaScript accepts `if (x = 3)` and always takes the branch.
 - 🟩 **Forgotten slash.** `<strong>` in place of `</strong>` makes the rest of the
@@ -597,6 +671,8 @@ SyntaxError: invalid character '“' (U+201C)
 - 🟪 **E2.6** Repair this JSON text: `{name: 'Chen Li', "email": null,}`. It has three
   mistakes.
 - 🟪 **E2.7** Write a CSV row for a course with the title `The "New" Data, Part 1`.
+- **E2.8** Two lines look the same on the screen. `cat -et` shows them as
+  `CS301^IDatabases$` and `CS301   Databases^M$`. Name two differences.
 
 Solutions are in [appendix A](10-solutions.md#chapter-2).
 

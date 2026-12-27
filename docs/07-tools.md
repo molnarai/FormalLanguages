@@ -28,11 +28,21 @@ REPL stands for *read, evaluate, print, loop*.
 ### A code editor, not a word processor
 
 A word processor stores fonts and page layout with the text, and replaces plain
-quotes with curly ones. A code editor stores exactly the characters you see.
+quotes with curly ones. A code editor stores only the characters of the text
+([chapter 1](01-what-is-a-formal-language.md#what-is-a-text-file)).
 Common choices are Visual Studio Code, the JetBrains editors, Vim and Emacs.
 
 The first thing to look at is the **color**. If half of the text suddenly has the
 color of a string, a quote is missing.
+
+Three settings help with [characters you cannot see](02-syntax-and-strictness.md#characters-you-cannot-see).
+Most code editors have them:
+
+- **Show whitespace.** Spaces appear as small dots, tabs as arrows.
+- **Insert spaces for the Tab key.** The key then writes two or four spaces instead
+  of a tab character.
+- **Line endings.** Choose LF or CRLF for a file. Visual Studio Code shows the
+  current choice at the bottom right of the window.
 
 ### The command line
 

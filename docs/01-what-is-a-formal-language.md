@@ -22,6 +22,26 @@ possible text, whether the text belongs to the language or not. There is no
 "almost correct". Python, HTML, SQL and JSON are formal languages. English and
 Hungarian are natural languages.
 
+### What is a text file?
+
+All languages in this tutorial are written in **text files**. A text file is a
+sequence of characters: letters, digits, punctuation, spaces and line breaks.
+It contains nothing else, no fonts, no colors, no page layout.
+
+| File | What is stored | Can a parser for Python or JSON read it? |
+|------|----------------|------------------------------------------|
+| Text file | Only the characters | Yes |
+| Word document | The words, and also fonts, styles, margins and images | No |
+| PDF document | Pages: which sign stands at which position | No |
+
+A Word document that shows `print("Hello")` on the screen is therefore not a
+Python program. Write formal languages in a *code editor*, which saves plain text
+([chapter 7](07-tools.md#a-code-editor-not-a-word-processor)).
+
+The end of the file name, such as `.py`, `.html`, `.csv` or `.txt`, tells people
+and programs which language to expect. It does not change the content. All of
+these are text files, and the same editor opens them all.
+
 ### Two questions about every text
 
 | Term | Question | Example of a violation |

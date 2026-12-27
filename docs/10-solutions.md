@@ -124,6 +124,9 @@ CS320,"The ""New"" Data, Part 1",3
 ]
 ```
 
+**E2.8** The first line has a tab (`^I`) between the words, the second has three
+spaces. The first line ends with LF, the second with CRLF (`^M$`), as on Windows.
+
 ## Chapter 3
 
 **E3.1** `numberOfEnrolledStudents`, `NumberOfEnrolledStudents`,
@@ -296,6 +299,18 @@ case, spaces, type.
 
 🟪 **E6.6** A bracket or brace that was never closed. Load the file in an editor that
 can fold blocks, or halve the text until the error disappears.
+
+🟦 **E6.7** The value is 10, because `+ 5` is a statement of its own. Parentheses keep
+the two lines together:
+
+```python
+total = (10
+         + 5)
+print(total)
+```
+```output
+15
+```
 
 ## Chapter 7
 
