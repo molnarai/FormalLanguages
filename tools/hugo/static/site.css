@@ -1,4 +1,4 @@
-/* Colours of the categories of this tutorial; everything else is in km.css. */
+/* Colours of the categories of this tutorial; everything else is in the shared theme. */
 [data-theme="dark"] { --programs: #7fb2ea; --markup: #74c997; --query: #eda35f; --data: #c3a1ee; --on: #14181d; --error: #ff9d94; }
 [data-theme="light"] { --programs: #2563a8; --markup: #1f7a4a; --query: #a8500f; --data: #7a4bb0; --on: #ffffff; --error: #b3261e; }
 @media print { :root, [data-theme="dark"] { --programs: #2563a8; --markup: #1f7a4a; --query: #a8500f; --data: #7a4bb0; --on: #ffffff; --error: #b3261e; } }

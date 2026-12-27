@@ -48,6 +48,17 @@ tools/build-hugo.sh serve                # preview on http://localhost:1313
 `tools/test-docs.py --help` lists the words that control a test: `no-test`,
 `volatile`, `file=NAME`, `save`. GitHub Actions runs the same tests.
 
+## Look of the website
+
+Layouts and styles come from the shared theme
+[molnar-hugo-theme](https://github.com/molnarai/molnar-hugo-theme); `tools/hugo` holds only
+the settings and the category switch. `tools/hugo/go.mod` pins the theme's version. The first build
+downloads it, which needs [Go](https://go.dev). To take the newest version:
+
+```bash
+cd tools/hugo && hugo mod get -u github.com/molnarai/molnar-hugo-theme && hugo mod tidy
+```
+
 ## Publishing
 
 Pushing `main` to GitHub builds the site. The pre-push hook also converts
