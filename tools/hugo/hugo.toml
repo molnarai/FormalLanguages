@@ -16,7 +16,10 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 [params.catalog]
   id = "formal-languages"
   summary = "What Python, HTML, SQL and JSON have in common."
-  topics = ["languages"]
+  updated = "2026-12-27"   # change it with the text: the page sorts by it
+  languages = ["Python", "HTML", "SQL", "JSON"]
+  concepts = ["formal-languages"]
+  # used_in = ["msa8700"]   # classes that link to this tutorial
 
 # Besides index.html, publish index.json (the text that the chat widget searches) and catalog.json (for the Learn page).
 [outputs]
